@@ -1,4 +1,13 @@
-const Footer = () => {
+import { cacheLife } from "next/cache";
+
+async function getCurrentYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
+
+const Footer = async () => {
+  const year = await getCurrentYear();
   return (
     <footer className="relative mt-8 w-full overflow-hidden border-t border-white/10 px-6 py-12 md:px-12 md:py-16">
       
@@ -31,7 +40,7 @@ const Footer = () => {
         
         <div className="flex flex-col items-center md:items-end gap-2">
           <p className="text-sm font-medium text-[#858078]">
-            © {new Date().getFullYear()} <span className="text-slate-400">Muhammad Samad</span>
+            © {year} <span className="text-slate-400">Muhammad Samad</span>
           </p>
           <p className="text-slate-600 text-xs tracking-widest uppercase font-bold">
             All Rights Reserved.

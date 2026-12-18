@@ -7,7 +7,7 @@ import { GiThink } from "react-icons/gi";
 import { FaBootstrap } from "react-icons/fa";
 import {
   SiHtml5,
-  SiCss3,
+  SiCss,
   SiTailwindcss,
   SiJavascript,
   SiTypescript,
@@ -23,7 +23,7 @@ import {
 } from "react-icons/si";
 
 const skills = [
-  { name: "HTML", icon: SiHtml5 }, { name: "CSS", icon: SiCss3 },
+  { name: "HTML", icon: SiHtml5 }, { name: "CSS", icon: SiCss },
   { name: "Tailwind", icon: SiTailwindcss }, { name: "JavaScript", icon: SiJavascript },
   { name: "TypeScript", icon: SiTypescript }, { name: "Python", icon: SiPython },
   { name: "Next.js", icon: SiNextdotjs }, { name: "React", icon: SiReact },

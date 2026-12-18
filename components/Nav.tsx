@@ -26,8 +26,6 @@ const Nav = () => {
     return () => { document.body.style.overflow = ""; };
   }, [isOpen]);
 
-  useEffect(() => setIsOpen(false), [pathname]);
-
   return (
     <>
       <nav className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${scrolled ? "border-white/10 bg-[#10100f]/90 py-3 backdrop-blur-xl" : "border-transparent bg-transparent py-5"}`}>
@@ -46,8 +44,8 @@ const Nav = () => {
       <div className={`fixed inset-0 z-40 bg-black/70 backdrop-blur-sm transition-opacity md:hidden ${isOpen ? "opacity-100" : "pointer-events-none opacity-0"}`} onClick={() => setIsOpen(false)} />
       <aside className={`fixed right-0 top-0 z-50 flex h-full w-[min(86vw,380px)] flex-col border-l border-white/10 bg-[#151412] px-8 pb-8 pt-28 shadow-2xl transition-transform duration-300 md:hidden ${isOpen ? "translate-x-0" : "translate-x-full"}`} aria-hidden={!isOpen}>
         <p className="eyebrow mb-8">Navigate</p>
-        <ul className="space-y-6">{navLinks.map((item, index) => <li key={item.href}><Link href={item.href} tabIndex={isOpen ? 0 : -1} className="flex items-baseline gap-4 text-3xl font-black tracking-tight text-[#f4f0e8] transition hover:text-[#ff8968]"><span className="font-mono text-xs text-[#ff7048]">0{index + 1}</span>{item.label}</Link></li>)}</ul>
-        <Link href="/contact" tabIndex={isOpen ? 0 : -1} className="accent-button mt-auto">Let&apos;s talk <i className="bx bx-right-arrow-alt text-xl" /></Link>
+        <ul className="space-y-6">{navLinks.map((item, index) => <li key={item.href}><Link href={item.href} onClick={() => setIsOpen(false)} tabIndex={isOpen ? 0 : -1} className="flex items-baseline gap-4 text-3xl font-black tracking-tight text-[#f4f0e8] transition hover:text-[#ff8968]"><span className="font-mono text-xs text-[#ff7048]">0{index + 1}</span>{item.label}</Link></li>)}</ul>
+        <Link href="/contact" onClick={() => setIsOpen(false)} tabIndex={isOpen ? 0 : -1} className="accent-button mt-auto">Let&apos;s talk <i className="bx bx-right-arrow-alt text-xl" /></Link>
       </aside>
     </>
   );
